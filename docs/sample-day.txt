@@ -1,0 +1,166 @@
+Visit 1
+  Agent:    Hello Asha Menon, this is the appliance repair service about your washing machine visit tomorrow, 9 to 11 am.
+  Agent:    Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+  Customer: 7
+  Agent:    Sorry, that is not one of the options.
+  Agent:    Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    Thank you. I have a few short questions so the technician comes prepared.
+  Agent:    What is the problem with your washing machine?
+  Customer: The drum does not spin
+  Agent:    What is a landmark near your address?
+  Customer: Near City Mall
+  Agent:    Your visit is booked for 9 to 11 am. Does that time suit you?
+  Customer: Yes, that time is fine
+  Agent:    Your visit is confirmed for tomorrow, 9 to 11 am. Goodbye.
+  → status: confirmed | human: no
+  → reason: Customer confirmed 09-11.
+
+Visit 2
+  System:   (no answer)
+  System:   (no answer)
+  → status: held | human: yes (normal)
+  → reason: No answer after 2 calls; a human must check before a technician travels.
+
+Visit 3
+  Agent:    Hello Priya Nair, this is the appliance repair service about your microwave visit tomorrow, 11 am to 1 pm.
+  Agent:    Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    Thank you. I have a few short questions so the technician comes prepared.
+  Agent:    What is the problem with your microwave?
+  Customer: Actually, I will not be home
+  Agent:    Thank you for telling me. We will not send anyone at 11 am to 1 pm.
+  Agent:    What time tomorrow suits you? Free times are: 2 to 4 pm, 4 to 6 pm.
+  Customer: (silence)
+  Agent:    What time tomorrow suits you? Free times are: 2 to 4 pm, 4 to 6 pm.
+  Customer: (silence)
+  Agent:    I am passing this to a colleague, who will contact you soon. Goodbye.
+  → status: released | human: yes (normal)
+  → reason: Slot 11-13 is freed: customer will not be home at the booked time and gave no new time; a human must agree a new time.
+
+Visit 4
+  Agent:    Hello Rahul Verma, this is the appliance repair service about your air conditioner visit tomorrow, 9 to 11 am.
+  Agent:    Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    Thank you. I have a few short questions so the technician comes prepared.
+  Agent:    What is the problem with your air conditioner?
+  Customer: AC is not cooling
+  Agent:    What is a landmark near your address?
+  Customer: Opposite Central Library
+  Agent:    Your visit is booked for 9 to 11 am. Does that time suit you?
+  Customer: Come sometime after lunch, maybe
+  Agent:    I need one exact time. Please choose one: 2 to 4 pm, 4 to 6 pm.
+  Customer: Not sure, maybe later
+  Agent:    I am passing this to a colleague, who will contact you soon. Goodbye.
+  → status: held | human: yes (normal)
+  → reason: Customer gave only a vague time: “Come sometime after lunch, maybe”; a human must confirm before a technician travels.
+
+Visit 5
+  Agent:    Hello Neha Gupta, this is the appliance repair service about your refrigerator visit tomorrow, 11 am to 1 pm.
+  Agent:    Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+  Customer: 3
+  Agent:    No problem, let us find another time.
+  Agent:    What time tomorrow suits you? Free times are: 11 am to 1 pm, 2 to 4 pm, 4 to 6 pm.
+  Customer: Please come between 9 and 11 am
+  Agent:    Sorry, 9 to 11 am is already full.
+  Agent:    I need one exact time. Please choose one: 11 am to 1 pm, 2 to 4 pm, 4 to 6 pm.
+  Customer: Okay, 2 pm to 4 pm is fine
+  Agent:    Done, I have reserved 2 to 4 pm for you.
+  Agent:    What is the problem with your refrigerator?
+  Customer: Fridge is not cooling
+  Agent:    What is a landmark near your address?
+  Customer: Behind the old temple
+  Agent:    Your visit is confirmed for tomorrow, 2 to 4 pm. Goodbye.
+  → status: confirmed | human: no
+  → reason: Customer moved from 11-13 to 14-16, which was free.
+
+Visit 6
+  Agent:    Hello Arjun Das, this is the appliance repair service about your microwave visit tomorrow, 9 to 11 am.
+  Agent:    Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    Thank you. I have a few short questions so the technician comes prepared.
+  Agent:    What is the problem with your microwave?
+  Customer: There is a burning smell from the microwave
+  Agent:    Please switch the appliance off, unplug it if that is safe, and do not use it. If there is smoke or fire, leave the area and call 112. I am alerting a colleague right now.
+  → status: held | human: yes (urgent)
+  → reason: Safety risk reported (“There is a burning smell from the microwave”); a human must act now.
+
+Visit 7
+  Agent:    Hello Kavya Iyer, this is the appliance repair service about your air conditioner visit tomorrow, 2 to 4 pm.
+  Agent:    Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    Thank you. I have a few short questions so the technician comes prepared.
+  Agent:    What is the problem with your air conditioner?
+  Customer: How much will the repair cost?
+  Agent:    I do not have that information, so I will not guess. A colleague will answer you.
+  Agent:    What is the problem with your air conditioner?
+  Customer: AC is leaking water
+  Agent:    What is a landmark near your address?
+  Customer: Next to Rose Garden
+  Agent:    Your visit is booked for 2 to 4 pm. Does that time suit you?
+  Customer: Yes, same time works
+  Agent:    Your visit is confirmed for tomorrow, 2 to 4 pm. Goodbye.
+  → status: confirmed | human: yes (normal)
+  → reason: Customer confirmed 14-16. A human must answer: “How much will the repair cost?”
+
+Visit 8
+  Agent:    Hello Manoj Joshi, this is the appliance repair service about your television visit tomorrow, 2 to 4 pm.
+  Agent:    Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    Thank you. I have a few short questions so the technician comes prepared.
+  Agent:    What is the problem with your television?
+  Customer: Do not call me again
+  Agent:    Understood. We will not call you again. Sorry for the trouble.
+  → status: held | human: yes (normal)
+  → reason: Customer asked not to be called; a human must decide without phoning them.
+
+Visit 9
+  Agent:    Hello Deepa Pillai, this is the appliance repair service about your washing machine visit tomorrow, 4 to 6 pm.
+  Agent:    Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.
+  Customer: 2
+  Agent:    Your visit is cancelled. There is no charge. Thank you for telling us.
+  → status: released | human: no
+  → reason: Customer cancelled, so 16-18 is free for the waiting list.
+
+Visit 10
+  Agent:    नमस्ते Suresh Yadav, हम उपकरण मरम्मत सेवा से बोल रहे हैं। कल शाम 4 से 6 बजे आपकी विज़िट बुक है।
+  Agent:    कल की विज़िट पक्की करने के लिए 1, रद्द करने के लिए 2, समय बदलने के लिए 3 दबाएँ।
+  Customer: 1
+  Agent:    धन्यवाद। तकनीशियन की तैयारी के लिए कुछ छोटे सवाल हैं।
+  Agent:    आपके उपकरण में क्या समस्या है?
+  Customer: फ्रिज ठंडा नहीं कर रहा है
+  Agent:    आपके पते के पास कोई पहचान की जगह बताइए।
+  Customer: हनुमान मंदिर के पास
+  Agent:    आपकी विज़िट शाम 4 से 6 बजे बुक है। क्या यह समय ठीक है?
+  Customer: हाँ, चार बजे ठीक है
+  Agent:    आपकी विज़िट कल शाम 4 से 6 बजे पक्की है। नमस्ते।
+  → status: confirmed | human: no
+  → reason: Customer confirmed 16-18.
+
+SQL: tomorrow's schedule by technician (app/db/schedule_by_technician.sql)
+
+  Ravi Kumar
+    9 to 11 am     Asha Menon    washing machine  confirmed          Customer confirmed 09-11.
+    11 am to 1 pm  Vikram Singh  refrigerator     held               No answer after 2 calls; a human must check before a technician travels.
+    2 to 4 pm      Kavya Iyer    air conditioner  confirmed          Customer confirmed 14-16. A human must answer: “How much will the repair cost?”
+    4 to 6 pm      Lata Mishra   air conditioner  from_waiting_list  Slot freed by Deepa Pillai; Lata Mishra has waited longest among those home at 16-18.
+
+  Sunita Rao
+    9 to 11 am     Rahul Verma   air conditioner  held               Customer gave only a vague time: “Come sometime after lunch, maybe”; a human must confirm before a technician travels.
+    11 am to 1 pm  Gopal Reddy   refrigerator     from_waiting_list  Slot freed by Priya Nair; Gopal Reddy has waited longest among those home at 11-13.
+    2 to 4 pm      Manoj Joshi   television       held               Customer asked not to be called; a human must decide without phoning them.
+    4 to 6 pm      Suresh Yadav  refrigerator     confirmed          Customer confirmed 16-18.
+
+  Imran Shaikh
+    9 to 11 am     Arjun Das     microwave        held               Safety risk reported (“There is a burning smell from the microwave”); a human must act now.
+    11 am to 1 pm  Nikhil Jain   television       from_waiting_list  Slot was open; Nikhil Jain has waited longest among those home at 11-13.
+    2 to 4 pm      Neha Gupta    refrigerator     confirmed          Customer moved from 11-13 to 14-16, which was free.
+
+MongoDB: db.decision_logs.find({ sent_to_human: true }).sort({ priority: -1, visit_id: 1 })
+  [urgent] visit 6: Safety risk reported (“There is a burning smell from the microwave”); a human must act now.
+  [normal] visit 2: No answer after 2 calls; a human must check before a technician travels.
+  [normal] visit 3: Slot 11-13 is freed: customer will not be home at the booked time and gave no new time; a human must agree a new time.
+  [normal] visit 4: Customer gave only a vague time: “Come sometime after lunch, maybe”; a human must confirm before a technician travels.
+  [normal] visit 7: Customer confirmed 14-16. A human must answer: “How much will the repair cost?”
+  [normal] visit 8: Customer asked not to be called; a human must decide without phoning them.
+
