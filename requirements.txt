@@ -1,0 +1,14 @@
+langgraph>=1.0,<2
+langchain>=1.0,<2
+langsmith>=0.4
+fastembed>=0.7
+psycopg[binary]>=3.2
+pymongo>=4.10
+pydantic>=2.8
+python-dotenv>=1.0
+tzdata
+# Model providers: only the one named in LLM_MODEL is used.
+langchain-google-genai
+langchain-groq
+# Tests
+pytest>=8

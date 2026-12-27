@@ -1,0 +1,26 @@
+# Local databases only. Non-default host ports avoid clashing with other projects.
+name: voice-ai-agent
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: repair
+      POSTGRES_PASSWORD: repair
+      POSTGRES_DB: repair
+    ports: ["127.0.0.1:5440:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U repair"]
+      interval: 3s
+      retries: 20
+  mongo:
+    image: mongo:8.0
+    ports: ["127.0.0.1:27018:27017"]
+    volumes: ["mongodata:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand('ping').ok"]
+      interval: 5s
+      retries: 20
+volumes:
+  pgdata:
+  mongodata:
