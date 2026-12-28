@@ -25,7 +25,7 @@ python -m app.cli setup
 
 The first run downloads a 220 MB embedding model.
 
-No API key is needed: with `LLM_MODEL=offline`, keyword rules turn replies into JSON. To use a real model, put its name and key in `.env`, for example `LLM_MODEL=google_genai:gemini-3.8-flash` and `GOOGLE_API_KEY`.
+No API key is needed: with `LLM_MODEL=offline`, keyword rules turn replies into JSON. To use a real model, put its name and key in `.env`, for example `LLM_MODEL=google_genai:gemini-3.5-flash-lite` and `GOOGLE_API_KEY`.
 
 ## Commands
 

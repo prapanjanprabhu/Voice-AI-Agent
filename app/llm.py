@@ -32,7 +32,8 @@ def is_offline() -> bool:
 
 
 def _structured_chain(prompt: ChatPromptTemplate, schema: type) -> Runnable:
-    model = init_chat_model(config.LLM_MODEL, temperature=0)
+    # with_retry below is the only retry layer, so the client's own retries are off.
+    model = init_chat_model(config.LLM_MODEL, timeout=config.MODEL_TIMEOUT_SECONDS, max_retries=0)
     # Retries cover short outages. After that the error is raised and the call goes to a human.
     return (prompt | model.with_structured_output(schema)).with_retry(stop_after_attempt=3)
 

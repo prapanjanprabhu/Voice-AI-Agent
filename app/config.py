@@ -21,6 +21,7 @@ MAX_DIALS = 2
 MAX_MENU_TRIES = 3
 MAX_ASKS_PER_FIELD = 2
 MAX_QUESTIONS = 3
+MODEL_TIMEOUT_SECONDS = 15   # a customer is waiting on the line
 
 
 def tomorrow() -> date:

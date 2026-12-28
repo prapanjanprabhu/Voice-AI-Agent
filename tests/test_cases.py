@@ -1,9 +1,12 @@
 """The 8 test cases from the assignment, plus close variants."""
 import pytest
+from langchain_core.runnables import RunnableLambda
 
+from app import rules
+from app.graph import run_call
+from app.llm import build_extractor
 from app.mock_data import SCRIPTS
 from app.phone import ScriptedPhone
-from app.graph import run_call
 
 
 def said(state):
@@ -53,6 +56,16 @@ def test_case_4_vague_time_is_not_guessed(call, services):
     check(state, "held", True)
     assert "Please choose one: 2 to 4 pm, 4 to 6 pm" in said(state)
     assert services.postgres.get_visit(4)["slot"] == "09-11"
+
+
+def test_case_4_model_that_calls_a_vague_time_a_reschedule(call, services):
+    """Gemini labels this reply "reschedule". The booked slot must still be held, not released."""
+    def like_gemini(inputs):
+        reply = rules.extract(inputs)
+        return reply.model_copy(update={"intent": "reschedule"}) if reply.possible_slots else reply
+
+    services.extractor = build_extractor(RunnableLambda(like_gemini))
+    check(call(4, SCRIPTS[4]), "held", True)
 
 
 def test_case_4_vague_then_exact(call, services):

@@ -102,7 +102,9 @@ def _apply_time(reply: CustomerReply, text: str, field: str, state: CallState, s
     """Handle everything about the visit time. Changes `details` when a slot is agreed."""
     phone, language = services.phone, state["visit"]["language"]
     update: dict = {}
-    if reply.intent in ("not_home", "reschedule") and state["original_ok"]:
+    # A vague "after lunch, maybe" is not a clear no, so it does not give the booked slot away.
+    gave_time = reply.preferred_slot or reply.possible_slots
+    if state["original_ok"] and (reply.intent == "not_home" or (reply.intent == "reschedule" and not gave_time)):
         # The customer changed their mind after pressing 1.
         details.pop("slot", None)
         note = "will not be home at the booked time" if reply.intent == "not_home" else "asked to change the time"
