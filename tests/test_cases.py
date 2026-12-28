@@ -58,14 +58,25 @@ def test_case_4_vague_time_is_not_guessed(call, services):
     assert services.postgres.get_visit(4)["slot"] == "09-11"
 
 
-def test_case_4_model_that_calls_a_vague_time_a_reschedule(call, services):
-    """Gemini labels this reply "reschedule". The booked slot must still be held, not released."""
+@pytest.mark.parametrize("keeps_possible_slots", [True, False])
+def test_case_4_model_that_calls_a_vague_time_a_reschedule(call, services, keeps_possible_slots):
+    """Gemini sometimes labels vague replies "reschedule". The booked slot must still be held."""
     def like_gemini(inputs):
         reply = rules.extract(inputs)
-        return reply.model_copy(update={"intent": "reschedule"}) if reply.possible_slots else reply
+        if inputs["asked"] != "slot":
+            return reply
+        slots = reply.possible_slots if keeps_possible_slots else []
+        return reply.model_copy(update={"intent": "reschedule", "possible_slots": slots})
 
     services.extractor = build_extractor(RunnableLambda(like_gemini))
     check(call(4, SCRIPTS[4]), "held", True)
+    assert services.postgres.get_visit(4)["slot"] == "09-11"
+
+
+def test_asking_to_change_the_time_then_choosing(call, services):
+    state = call(7, ["1", "I want another time", "Not cooling", "Near the park", "4 pm"])
+    check(state, "confirmed", False)
+    assert services.postgres.get_visit(7)["slot"] == "16-18"
 
 
 def test_case_4_vague_then_exact(call, services):

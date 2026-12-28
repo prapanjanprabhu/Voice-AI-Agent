@@ -102,15 +102,16 @@ def _apply_time(reply: CustomerReply, text: str, field: str, state: CallState, s
     """Handle everything about the visit time. Changes `details` when a slot is agreed."""
     phone, language = services.phone, state["visit"]["language"]
     update: dict = {}
-    # A vague "after lunch, maybe" is not a clear no, so it does not give the booked slot away.
-    gave_time = reply.preferred_slot or reply.possible_slots
-    if state["original_ok"] and (reply.intent == "not_home" or (reply.intent == "reschedule" and not gave_time)):
+    if reply.intent == "not_home" and state["original_ok"]:
         # The customer changed their mind after pressing 1.
         details.pop("slot", None)
-        note = "will not be home at the booked time" if reply.intent == "not_home" else "asked to change the time"
-        update = {"original_ok": False, "note": f"{note} and gave no new time"}
-        if reply.intent == "not_home":
-            phone.say(message("not_home", language, slot=state["slot"]))
+        update = {"original_ok": False, "note": "will not be home at the booked time and gave no new time"}
+        phone.say(message("not_home", language, slot=state["slot"]))
+    elif reply.intent == "reschedule" and not (reply.preferred_slot or reply.possible_slots):
+        # Wanting another time is not a clear no, so the booked slot is kept while we offer others.
+        details.pop("slot", None)
+        update = {"options": state.get("options") or _bookable(state, services),
+                  "note": state.get("note") or "asked about another time but did not choose one"}
 
     wanted = reply.preferred_slot
     if wanted is None and field == "slot" and reply.intent == "confirm":
