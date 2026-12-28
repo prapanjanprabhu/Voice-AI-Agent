@@ -86,10 +86,10 @@ db.decision_logs.find({ sent_to_human: true }).sort({ priority: -1, visit_id: 1 
 
 ## LangSmith traces
 
-Set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env`, then run `python -m app.trace_demo --share`.
+To create them yourself, set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` and the `LANGSMITH_ENDPOINT` of your account's region in `.env`, then run `python -m app.trace_demo --share`.
 
-- **Successful trace:** the customer asks for a full slot and accepts a free one.
-- **Failed trace:** the model goes down in the middle of a call. The error shows in LangSmith, the slot is held and a human is told.
+- **[Successful trace](https://aws.smith.langchain.com/public/0ad43451-e3cf-46ef-a83d-cd25b87048ea/r):** the customer asks for a full slot and accepts a free one.
+- **[Failed trace](https://aws.smith.langchain.com/public/d8d6211a-024b-4d78-b27e-8b068f78f629/r):** a simulated outage takes the model down in the middle of a call. The error shows in LangSmith, the slot is held and a human is told.
 
 ## Limitations
 
