@@ -66,5 +66,7 @@ def test_model_outage_keeps_customers_and_finishes_the_day(services):
     assert len(results) == 10
     assert (results[1]["outcome"], results[1]["status"], results[1]["sent_to_human"]) == ("system_error", "held", True)
     assert results[9]["outcome"] == "cancelled"      # needs no model
+    assert (results[6]["outcome"], results[6]["priority"]) == ("urgent", "urgent")   # danger is never lost
+    assert results[8]["outcome"] == "opted_out" and services.postgres.get_visit(8)["do_not_call"]
     saved = services.mongo.db.call_transcripts.find_one({"visit_id": 1})
     assert "model is down" in saved["error"] and saved["turns"]

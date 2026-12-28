@@ -58,7 +58,7 @@ No API key is needed: with `LLM_MODEL=offline`, keyword rules turn replies into 
 ### Main decisions
 
 - **The model reads, rules decide.** The model only turns speech into JSON. Scheduling uses plain rules, so the same calls always give the same schedule and every reason is accurate.
-- **Danger and opt-out do not depend on the model.** Keyword checks for burning smells and "do not call me" always run and can only add a flag, never remove one.
+- **Danger and opt-out do not depend on the model.** Replies such as "burning smell" or "do not call me" are caught by keyword rules before the model is called, so they work even when the model is down.
 - **The agent does not guess.** It asks for each detail at most twice, then passes the call to a human.
 - **A held slot is not given away.** If the customer might still want the visit, the slot stays reserved until a human decides. It is released only when the customer cancels or cannot take the booked time.
 - **Prices must match an item.** "How much will the repair cost?" resembles every line of the price list but is answered by none, so a price is quoted only when the question names a listed item.

@@ -1,8 +1,8 @@
 """Keyword rules for Hindi, English and Hindi written in Latin letters.
 
 Two uses:
-1. is_urgent / is_opt_out always run, even with a real model. Safety and
-   consent must not depend on what a language model returns.
+1. Replies that match is_urgent or is_opt_out are read here and never sent to
+   the model. Safety and consent must not depend on a language model.
 2. extract() replaces the model when LLM_MODEL=offline, so the project runs
    without an API key.
 """

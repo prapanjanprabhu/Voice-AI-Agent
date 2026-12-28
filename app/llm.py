@@ -1,7 +1,8 @@
 """LangChain prompts and chains for model calls with structured output."""
 from langchain.chat_models import init_chat_model
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.runnables import Runnable, RunnableLambda
+from langchain_core.rate_limiters import InMemoryRateLimiter
+from langchain_core.runnables import Runnable, RunnableBranch, RunnableLambda
 
 from app import config, rules
 from app.models import CustomerReply, GroundedAnswer
@@ -31,32 +32,32 @@ def is_offline() -> bool:
     return config.LLM_MODEL == "offline"
 
 
+# Shared by every chain, because the provider counts all requests together.
+RATE_LIMITER = InMemoryRateLimiter(requests_per_second=config.LLM_REQUESTS_PER_MINUTE / 60, max_bucket_size=2)
+
+
 def _structured_chain(prompt: ChatPromptTemplate, schema: type) -> Runnable:
     # with_retry below is the only retry layer, so the client's own retries are off.
-    model = init_chat_model(config.LLM_MODEL, timeout=config.MODEL_TIMEOUT_SECONDS, max_retries=0)
+    model = init_chat_model(config.LLM_MODEL, timeout=config.MODEL_TIMEOUT_SECONDS, max_retries=0,
+                            rate_limiter=RATE_LIMITER)
     # Retries cover short outages. After that the error is raised and the call goes to a human.
     return (prompt | model.with_structured_output(schema)).with_retry(stop_after_attempt=3)
 
 
-def _apply_guards(data: dict) -> CustomerReply:
-    """Keyword guards can only switch urgent and opt-out on, never off."""
-    reply: CustomerReply = data["extracted"]
-    text = data["inputs"]["reply"]
-    if rules.is_opt_out(text):
-        reply.intent = "opt_out"
-    if rules.is_urgent(text):
-        reply.urgent = True
-    return reply
+def _needs_no_model(inputs: dict) -> bool:
+    return rules.is_urgent(inputs["reply"]) or rules.is_opt_out(inputs["reply"])
 
 
 def build_extractor(chain: Runnable | None = None) -> Runnable:
-    """{asked, booked_slot, reply} -> CustomerReply. Tests can pass their own chain."""
+    """{asked, booked_slot, reply} -> CustomerReply. Tests can pass their own chain.
+
+    Danger and opt-out are read by the keyword rules before the model is called,
+    so they still work when the model is wrong, slow or down.
+    """
+    offline_rules = RunnableLambda(rules.extract, name="keyword_rules")
     if chain is None:
-        chain = (RunnableLambda(rules.extract, name="offline_rules") if is_offline()
-                 else _structured_chain(EXTRACT_PROMPT, CustomerReply))
-    both = RunnableLambda(lambda inputs: inputs, name="inputs")
-    return ({"extracted": chain, "inputs": both} | RunnableLambda(_apply_guards, name="safety_guards")
-            ).with_config(run_name="extract_reply")
+        chain = offline_rules if is_offline() else _structured_chain(EXTRACT_PROMPT, CustomerReply)
+    return RunnableBranch((_needs_no_model, offline_rules), chain).with_config(run_name="extract_reply")
 
 
 def build_answerer() -> Runnable | None:
