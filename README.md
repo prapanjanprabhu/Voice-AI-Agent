@@ -5,7 +5,7 @@ An agent system that phones customers of a home appliance repair service, confir
 - [Flow diagram](docs/flow-diagram.md)
 - [Integration design](docs/integration-design.md)
 - [Results for the 8 test cases](docs/test-results.md)
-- [Sample output of a full day](docs/sample-day.txt)
+- [Sample output of a full day](docs/sample-day.txt), run with Gemini 3.5 Flash-Lite
 - [Fine-tuning samples (JSONL)](data/finetune_samples.jsonl)
 
 ## Setup
